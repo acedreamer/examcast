@@ -17,3 +17,9 @@ Thumbs.db
 
 # Superpowers SDD scratch briefs, diff packages, and progress ledger
 .superpowers/
+
+# Internal AI instructions, agent knowledge bases, and design/plan scratch docs
+.impeccable.md
+EXAMCAST_KNOWLEDGE_BASE.md
+docs/superpowers/
+
