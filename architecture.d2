@@ -1,0 +1,67 @@
+direction: down
+
+student: Student {
+  shape: person
+}
+
+client: Browser Client {
+  direction: right
+
+  pdfjs: PDF.js Viewer
+  studio: Script Studio
+  player: Dual-Deck Player
+}
+
+backend: FastAPI Backend {
+  direction: right
+
+  api: REST API & Locks
+  parser: PDF & OCR Parser
+  script: Prompt & Script Engine
+  tts: TTS Synthesis Queue {
+    shape: queue
+  }
+}
+
+storage: Local Storage {
+  direction: right
+
+  store: Session JSON Store {
+    shape: cylinder
+  }
+  audio_cache: MP3 Audio Cache {
+    shape: cylinder
+  }
+}
+
+external: External & Local Services {
+  direction: right
+
+  gemini: Gemini Web {
+    shape: cloud
+  }
+  edge_tts: Microsoft Edge-TTS {
+    shape: cloud
+  }
+  vision: LightOnOCR-3 Server {
+    shape: cloud
+  }
+}
+
+student -> client.pdfjs: Reads & Clicks
+student <-> external.gemini: Prompt & JSON
+
+client.pdfjs -> backend.api: Upload PDF
+client.studio -> backend.api: Script & Controls
+backend.api -> client.player: Stream MP3s
+
+backend.api -> backend.parser: Extract Chunks
+backend.api -> backend.script: Build & Parse
+backend.api -> backend.tts: Enqueue Lines
+
+backend.api <-> storage.store: Atomic Read/Write
+backend.tts -> storage.audio_cache: Write MP3s
+storage.audio_cache -> backend.api: Serve Cached
+
+backend.parser -> external.vision: Optional OCR
+backend.tts -> external.edge_tts: Neural Synthesis

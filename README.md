@@ -32,6 +32,8 @@ Exam prep PDFs are long, formula-heavy, and passive to read late at night. DeepE
 
 ## How It Works (Input → Processing → Output)
 
+![DeepExamCast system architecture](assets/architecture.svg)
+
 ```text
 PDF Upload ──▶ PyMuPDF + Optional Vision OCR ──▶ Gemini Prompt & JSON ──▶ edge-tts MP3s ──▶ Synced PDF.js Reader
 ```
