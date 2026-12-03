@@ -10,11 +10,11 @@ Turn dense exam chapter PDFs into synchronized, two-host conversational audio le
 ![DeepExamCast synchronized PDF reader and audio lecture demo](assets/demo.gif)
 
 <details>
-<summary>UI Screenshots (Reader &amp; Script Studio)</summary>
+<summary>UI Screenshots (Dark PDF, Light PDF &amp; Script Studio)</summary>
 
-| Synchronized PDF Reader &amp; Dual-Deck Player | Script Studio (Pacing, Language &amp; Batch Controls) |
-| --- | --- |
-| ![PDF Reader and Dual-Deck Player](assets/screenshot-reader.png) | ![Script Studio Side Sheet](assets/screenshot-studio.png) |
+| Dark PDF Reader (Inverted Nocturnal Mode) | Light PDF Reader (Standard Paper Mode) | Script Studio (Pacing, Language &amp; Batch Controls) |
+| --- | --- | --- |
+| ![Dark PDF Reader Mode](assets/ui_dark.png) | ![Light PDF Reader Mode](assets/ui_light.png) | ![Script Studio Side Sheet](assets/script_studio.png) |
 
 </details>
 
@@ -25,7 +25,12 @@ Turn dense exam chapter PDFs into synchronized, two-host conversational audio le
 Exam prep PDFs are long, formula-heavy, and passive to read late at night. DeepExamCast converts them into structured Professor + Student discussions (`HOST_A` / `HOST_B`) locked paragraph-by-paragraph to your PDF.
 
 - **Zero API Cost:** Pairs your existing Gemini Web subscription (copy-paste JSON workflow) with free local `edge-tts` neural voices.
-- **Multilingual &amp; Exam-Aware:** Supports `English`, `Hindi (Hinglish)`, and `Malayalam (Manglish)` with chillu/script normalization and 4 pacing modes (`Deep Dive`, `Revision`, `Viva Q&A`, `ELI5`).
+- **Multilingual Voice Support:** Supports **English**, **Hindi (Hinglish)**, and **Malayalam (Manglish)** with pronunciation-tuned script normalization for natural speech.
+- **4 Exam Study Modes:**
+  - **Deep Dive:** Thorough, paragraph-by-paragraph explanation covering every detail and formula.
+  - **Revision:** Fast, high-yield recap focused on core takeaways and exam formulas.
+  - **Viva Q&amp;A:** Rapid-fire oral-exam questions and concise answers to test active recall.
+  - **ELI5:** Simple, analogy-driven explanations that build intuition from scratch.
 - **Offline-Ready Sessions:** Caches uploaded PDFs, scripts, and content-addressed `.mp3` clips locally in `./sessions/<session_id>/`.
 
 ---
@@ -33,10 +38,6 @@ Exam prep PDFs are long, formula-heavy, and passive to read late at night. DeepE
 ## How It Works (Input → Processing → Output)
 
 ![DeepExamCast system architecture](assets/architecture.svg)
-
-```text
-PDF Upload ──▶ PyMuPDF + Optional Vision OCR ──▶ Gemini Prompt & JSON ──▶ edge-tts MP3s ──▶ Synced PDF.js Reader
-```
 
 1. **Input (PDF Extraction &amp; Cleaning):**
    - **PyMuPDF (`pymupdf`):** Extracts native tables as Markdown, strips diagonal/repeating watermarks, and groups text into reading-ordered chunks (`C1..CN`) with normalized bounding boxes in milliseconds.
