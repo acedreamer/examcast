@@ -12,8 +12,8 @@ import uuid
 import edge_tts
 from pydantic import BaseModel
 
-from deepexamcast.indic_text import resolve_spoken_text
-from deepexamcast.models import ScriptLine
+from examcast.indic_text import resolve_spoken_text
+from examcast.models import ScriptLine
 
 _MPEG1_L3_BITRATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
 _MPEG2_L3_BITRATES = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
@@ -51,7 +51,7 @@ def spoken_text_for_line(line: ScriptLine) -> str:
 
 def get_tts_concurrency() -> int:
     """Return configured TTS concurrency clamped to [1, 5]."""
-    raw = os.getenv("DEEPEXAMCAST_TTS_CONCURRENCY", "4")
+    raw = os.getenv("EXAMCAST_TTS_CONCURRENCY", "4")
     try:
         val = int(raw)
     except ValueError:

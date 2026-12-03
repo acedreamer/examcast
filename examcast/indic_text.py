@@ -1,4 +1,4 @@
-"""Indic script normalization and validation utilities for DeepExamCast."""
+"""Indic script normalization and validation utilities for ExamCast."""
 
 from __future__ import annotations
 

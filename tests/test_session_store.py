@@ -2,14 +2,14 @@ import asyncio
 from pathlib import Path
 import pytest
 
-from deepexamcast.models import (
+from examcast.models import (
     BatchRecord,
     Chunk,
     PageInfo,
     ScriptLine,
     compute_audio_hash,
 )
-from deepexamcast.session_store import (
+from examcast.session_store import (
     InvalidSessionIdError,
     SessionStore,
     compute_coverage,

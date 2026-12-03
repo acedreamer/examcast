@@ -13,8 +13,8 @@ from typing import Any
 import fitz
 from pydantic import BaseModel, Field
 
-from deepexamcast.models import Chunk, ChunkType, PageInfo
-from deepexamcast.pdf_parser import parse_pdf_detailed
+from examcast.models import Chunk, ChunkType, PageInfo
+from examcast.pdf_parser import parse_pdf_detailed
 
 _GROUND_MD_RE = re.compile(
     r"!\[([A-Za-z_ -]+)\]\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)"
@@ -74,15 +74,15 @@ class HybridParseResult(BaseModel):
 
 
 def get_vision_url() -> str:
-    return os.getenv("DEEPEXAMCAST_VISION_URL", "http://127.0.0.1:8081/v1").strip().rstrip("/")
+    return os.getenv("EXAMCAST_VISION_URL", "http://127.0.0.1:8081/v1").strip().rstrip("/")
 
 
 def get_vision_model() -> str:
-    return os.getenv("DEEPEXAMCAST_VISION_MODEL", "lightonocr-3").strip() or "lightonocr-3"
+    return os.getenv("EXAMCAST_VISION_MODEL", "lightonocr-3").strip() or "lightonocr-3"
 
 
 def get_vision_timeout() -> float:
-    raw = os.getenv("DEEPEXAMCAST_VISION_TIMEOUT", "45.0")
+    raw = os.getenv("EXAMCAST_VISION_TIMEOUT", "45.0")
     try:
         val = float(raw)
     except ValueError:

@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint for DeepExamCast (`uvicorn app:app`)."""
+"""FastAPI application entrypoint for ExamCast (`uvicorn app:app`)."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from typing import Any
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 
-from deepexamcast.indic_text import resolve_spoken_text, validate_script_for_voices
-from deepexamcast.models import (
+from examcast.indic_text import resolve_spoken_text, validate_script_for_voices
+from examcast.models import (
     VOICE_PAIRS,
     BatchRecord,
     GenerateRequest,
@@ -25,10 +25,10 @@ from deepexamcast.models import (
     compute_audio_hash,
     match_voice_pair_id,
 )
-from deepexamcast.pdf_parser import PdfParseError
-from deepexamcast.prompt_builder import PromptBuildError, build_prompt
-from deepexamcast.script_parser import ScriptParseError, parse_gemini_script
-from deepexamcast.session_store import (
+from examcast.pdf_parser import PdfParseError
+from examcast.prompt_builder import PromptBuildError, build_prompt
+from examcast.script_parser import ScriptParseError, parse_gemini_script
+from examcast.session_store import (
     InvalidSessionIdError,
     SessionConflictError,
     SessionNotFoundError,
@@ -37,8 +37,8 @@ from deepexamcast.session_store import (
     compute_missed_chunks,
     utc_now_iso,
 )
-from deepexamcast.tts_engine import TtsSynthesisError, gc_unreferenced_audio, synthesize_lines
-from deepexamcast.vision_ocr import check_vision_status, extract_pdf_hybrid
+from examcast.tts_engine import TtsSynthesisError, gc_unreferenced_audio, synthesize_lines
+from examcast.vision_ocr import check_vision_status, extract_pdf_hybrid
 
 MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 VENDOR_FILE_RE = re.compile(r"^[a-z0-9._-]+\.(?:mjs|js|css)$", re.IGNORECASE)
@@ -67,7 +67,7 @@ def _session_payload(session: SessionData, warnings: list[str] | None = None) ->
 
 
 def create_app(sessions_dir: Path | None = None, static_dir: Path | None = None) -> FastAPI:
-    app = FastAPI(title="DeepExamCast", version="1.0.0")
+    app = FastAPI(title="ExamCast", version="1.0.0")
     store = SessionStore(base_dir=sessions_dir or Path("sessions"))
     resolved_static = static_dir or Path("static")
 

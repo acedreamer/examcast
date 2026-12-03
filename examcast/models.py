@@ -1,4 +1,4 @@
-"""Pydantic domain schemas and built-in voice pair registry for DeepExamCast."""
+"""Pydantic domain schemas and built-in voice pair registry for ExamCast."""
 
 from __future__ import annotations
 

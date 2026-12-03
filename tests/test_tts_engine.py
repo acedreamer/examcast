@@ -2,8 +2,8 @@ import asyncio
 from pathlib import Path
 import pytest
 
-from deepexamcast.models import ScriptLine, compute_audio_hash
-from deepexamcast.tts_engine import (
+from examcast.models import ScriptLine, compute_audio_hash
+from examcast.tts_engine import (
     TtsSynthesisError,
     estimate_mp3_duration_sec,
     gc_unreferenced_audio,
@@ -50,7 +50,7 @@ async def test_synthesize_respects_concurrency_and_caches_and_dedups(tmp_path: P
             Path(path).write_bytes(_fake_mp3_bytes(12000))
             active -= 1
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
 
     # Line 0 and Line 4 have identical (voice, text) => in-batch deduplication
     lines = [_line(i, f"Sentence {i % 4}") for i in range(6)]
@@ -96,7 +96,7 @@ async def test_retry_recovery_and_timeout_and_partial_isolation(tmp_path: Path, 
                 await asyncio.sleep(0.5)
             Path(path).write_bytes(_fake_mp3_bytes(6000))
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", FlakyCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", FlakyCommunicate)
 
     # Successful recovery on flaky line
     res = await synthesize_lines(

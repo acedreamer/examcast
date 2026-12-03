@@ -1,7 +1,7 @@
 import json
 import pytest
 
-from deepexamcast.script_parser import ScriptParseError, parse_gemini_script
+from examcast.script_parser import ScriptParseError, parse_gemini_script
 
 
 def test_parse_plain_and_fenced_and_prose_arrays():

@@ -8,7 +8,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from deepexamcast.indic_text import normalize_tts_text
+from examcast.indic_text import normalize_tts_text
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.IGNORECASE | re.DOTALL)
 _HEADING_MD_RE = re.compile(r"(?:^|\s)#+\s*")

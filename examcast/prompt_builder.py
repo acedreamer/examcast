@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from deepexamcast.models import Chunk, LanguageCode, PacingMode, ScriptLine
+from examcast.models import Chunk, LanguageCode, PacingMode, ScriptLine
 
 
 class PromptBuildError(ValueError):

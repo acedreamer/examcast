@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement for DeepExamCast
+about: Suggest an improvement for ExamCast
 title: "[Feature]: "
 labels: enhancement
 ---

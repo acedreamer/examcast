@@ -1,4 +1,4 @@
-# DeepExamCast
+# ExamCast
 
 Turn dense exam chapter PDFs into synchronized, two-host conversational audio lectures with **zero API keys**, **zero `ffmpeg`**, and **zero frontend build tools**.
 
@@ -7,7 +7,7 @@ Turn dense exam chapter PDFs into synchronized, two-host conversational audio le
 ![TTS](https://img.shields.io/badge/Audio-edge--tts-0078D4)
 ![Frontend](https://img.shields.io/badge/UI-PDF.js%20%2B%20M3%20Expressive-F5C84C)
 
-![DeepExamCast synchronized PDF reader and audio lecture demo](assets/demo.gif)
+![ExamCast synchronized PDF reader and audio lecture demo](assets/demo.gif)
 
 <details>
 <summary>UI Screenshots (Dark PDF, Light PDF &amp; Script Studio)</summary>
@@ -20,9 +20,9 @@ Turn dense exam chapter PDFs into synchronized, two-host conversational audio le
 
 ---
 
-## Why DeepExamCast?
+## Why ExamCast?
 
-Exam prep PDFs are long, formula-heavy, and passive to read late at night. DeepExamCast converts them into structured Professor + Student discussions (`HOST_A` / `HOST_B`) locked paragraph-by-paragraph to your PDF.
+Exam prep PDFs are long, formula-heavy, and passive to read late at night. ExamCast converts them into structured Professor + Student discussions (`HOST_A` / `HOST_B`) locked paragraph-by-paragraph to your PDF.
 
 - **Zero API Cost:** Pairs your existing Gemini Web subscription (copy-paste JSON workflow) with free local `edge-tts` neural voices.
 - **Multilingual Voice Support:** Supports **English**, **Hindi (Hinglish)**, and **Malayalam (Manglish)** with pronunciation-tuned script normalization for natural speech.
@@ -37,7 +37,7 @@ Exam prep PDFs are long, formula-heavy, and passive to read late at night. DeepE
 
 ## How It Works (Input → Processing → Output)
 
-![DeepExamCast system architecture](assets/architecture.svg)
+![ExamCast system architecture](assets/architecture.svg)
 
 1. **Input (PDF Extraction &amp; Cleaning):**
    - **PyMuPDF (`pymupdf`):** Extracts native tables as Markdown, strips diagonal/repeating watermarks, and groups text into reading-ordered chunks (`C1..CN`) with normalized bounding boxes in milliseconds.
@@ -127,10 +127,10 @@ Invoke-WebRequest "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.wor
 
 ## Configuration &amp; Testing
 
-- **`DEEPEXAMCAST_TTS_CONCURRENCY`:** Concurrent `edge-tts` tasks (`1`–`5`, default `4`).
-- **`DEEPEXAMCAST_VISION_URL`:** Vision OCR base URL (default `http://127.0.0.1:8081/v1`).
-- **`DEEPEXAMCAST_VISION_MODEL`:** Vision model identifier (default `lightonocr-3`).
-- **`DEEPEXAMCAST_VISION_TIMEOUT`:** Per-page/crop timeout in seconds (default `45.0`).
+- **`EXAMCAST_TTS_CONCURRENCY`:** Concurrent `edge-tts` tasks (`1`–`5`, default `4`).
+- **`EXAMCAST_VISION_URL`:** Vision OCR base URL (default `http://127.0.0.1:8081/v1`).
+- **`EXAMCAST_VISION_MODEL`:** Vision model identifier (default `lightonocr-3`).
+- **`EXAMCAST_VISION_TIMEOUT`:** Per-page/crop timeout in seconds (default `45.0`).
 
 Run the test suite (`pytest>=8.0`, `httpx>=0.27`):
 

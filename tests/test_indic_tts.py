@@ -10,7 +10,7 @@ import fitz
 import pytest
 
 import app as app_module
-from deepexamcast.indic_text import (
+from examcast.indic_text import (
     MALAYALAM_CHILLU_MAP,
     has_devanagari,
     has_expected_script,
@@ -21,10 +21,10 @@ from deepexamcast.indic_text import (
     validate_script_for_voices,
     voice_language_code,
 )
-from deepexamcast.models import Chunk, ScriptLine, SessionData, compute_audio_hash
-from deepexamcast.prompt_builder import build_prompt
-from deepexamcast.script_parser import parse_gemini_script
-from deepexamcast.tts_engine import spoken_text_for_line, synthesize_lines
+from examcast.models import Chunk, ScriptLine, SessionData, compute_audio_hash
+from examcast.prompt_builder import build_prompt
+from examcast.script_parser import parse_gemini_script
+from examcast.tts_engine import spoken_text_for_line, synthesize_lines
 
 
 def _sample_chunk() -> Chunk:
@@ -323,7 +323,7 @@ async def test_tts_engine_synthesizes_tts_text_not_text(tmp_path: Path, monkeypa
         async def save(self, path: str) -> None:
             Path(path).write_bytes(_fake_mp3_bytes(4800))
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", MockCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", MockCommunicate)
 
     line = ScriptLine(
         index=0,
@@ -364,7 +364,7 @@ def api_client(tmp_path: Path, monkeypatch):
     static_dir = tmp_path / "static"
     vendor_dir = static_dir / "vendor"
     vendor_dir.mkdir(parents=True)
-    (static_dir / "index.html").write_text("<html>DeepExamCast</html>", encoding="utf-8")
+    (static_dir / "index.html").write_text("<html>ExamCast</html>", encoding="utf-8")
     (vendor_dir / "pdf.min.mjs").write_text("export const ok = true;", encoding="utf-8")
 
     class FakeCommunicate:
@@ -376,7 +376,7 @@ def api_client(tmp_path: Path, monkeypatch):
             await asyncio.sleep(0.01)
             Path(path).write_bytes(_fake_mp3_bytes(4800))
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
     application = app_module.create_app(sessions_dir=sessions_dir, static_dir=static_dir)
     return TestClient(application)
 

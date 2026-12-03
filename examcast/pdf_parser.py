@@ -8,7 +8,7 @@ from typing import Literal
 
 import fitz
 
-from deepexamcast.models import Chunk, ChunkType, PageInfo
+from examcast.models import Chunk, ChunkType, PageInfo
 
 _HYPHEN_WRAP_RE = re.compile(r"(\w)-\s*\n\s*(\w)")
 _PAGE_NUMBER_RE = re.compile(r"^(?:page\s*)?\d+(?:\s*(?:/|of)\s*\d+)?$", re.IGNORECASE)

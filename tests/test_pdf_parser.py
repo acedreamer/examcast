@@ -1,7 +1,7 @@
 import fitz
 import pytest
 
-from deepexamcast.pdf_parser import PdfParseError, parse_pdf_bytes, parse_pdf_detailed
+from examcast.pdf_parser import PdfParseError, parse_pdf_bytes, parse_pdf_detailed
 
 
 def _make_pdf_bytes(builder) -> bytes:

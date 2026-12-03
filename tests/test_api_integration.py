@@ -31,7 +31,7 @@ def client_and_dirs(tmp_path: Path, monkeypatch):
     static_dir = tmp_path / "static"
     vendor_dir = static_dir / "vendor"
     vendor_dir.mkdir(parents=True)
-    (static_dir / "index.html").write_text("<html><body>DeepExamCast</body></html>", encoding="utf-8")
+    (static_dir / "index.html").write_text("<html><body>ExamCast</body></html>", encoding="utf-8")
     (vendor_dir / "pdf.min.mjs").write_text("export const ok = true;", encoding="utf-8")
 
     class FakeCommunicate:
@@ -43,7 +43,7 @@ def client_and_dirs(tmp_path: Path, monkeypatch):
             await asyncio.sleep(0.01)
             Path(path).write_bytes(_fake_mp3(4800))
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", FakeCommunicate)
     application = app_module.create_app(sessions_dir=sessions_dir, static_dir=static_dir)
     return TestClient(application), sessions_dir, static_dir
 
@@ -180,7 +180,7 @@ def test_concurrent_patch_preserved_and_409_and_status_reset_on_502(client_and_d
                 await asyncio.sleep(0.01)
             Path(path).write_bytes(_fake_mp3())
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", SlowCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", SlowCommunicate)
 
     results: list[int] = []
 
@@ -235,9 +235,9 @@ def test_concurrent_patch_preserved_and_409_and_status_reset_on_502(client_and_d
         async def save(self, path: str) -> None:
             raise RuntimeError("boom")
 
-    monkeypatch.setattr("deepexamcast.tts_engine.edge_tts.Communicate", FailCommunicate)
+    monkeypatch.setattr("examcast.tts_engine.edge_tts.Communicate", FailCommunicate)
     real_sleep = asyncio.sleep
-    monkeypatch.setattr("deepexamcast.tts_engine.asyncio.sleep", lambda _s: real_sleep(0))
+    monkeypatch.setattr("examcast.tts_engine.asyncio.sleep", lambda _s: real_sleep(0))
     fail_resp = client.post(
         f"/api/sessions/{sid}/generate",
         json={
@@ -253,7 +253,7 @@ def test_concurrent_patch_preserved_and_409_and_status_reset_on_502(client_and_d
 
 
 def test_vision_status_and_reparse_and_pacing_language(client_and_dirs, monkeypatch):
-    from deepexamcast.vision_ocr import VisionStatus
+    from examcast.vision_ocr import VisionStatus
 
     client, _sdir, _static = client_and_dirs
     monkeypatch.setattr(

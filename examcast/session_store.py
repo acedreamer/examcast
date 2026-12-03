@@ -11,7 +11,7 @@ import re
 import shutil
 import uuid
 
-from deepexamcast.models import (
+from examcast.models import (
     PACING_BATCH_LIMITS,
     BatchRecord,
     Chunk,

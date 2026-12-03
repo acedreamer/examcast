@@ -1,7 +1,7 @@
 import pytest
 
-from deepexamcast.models import Chunk, ScriptLine
-from deepexamcast.prompt_builder import PromptBuildError, build_prompt
+from examcast.models import Chunk, ScriptLine
+from examcast.prompt_builder import PromptBuildError, build_prompt
 
 
 def _sample_chunks() -> list[Chunk]:

@@ -1,4 +1,4 @@
-from deepexamcast.models import (
+from examcast.models import (
     DEFAULT_VOICE_PAIR_ID,
     PACING_BATCH_LIMITS,
     VOICE_PAIRS,

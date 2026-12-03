@@ -4,8 +4,8 @@ import urllib.error
 import fitz
 import pytest
 
-from deepexamcast import vision_ocr
-from deepexamcast.vision_ocr import (
+from examcast import vision_ocr
+from examcast.vision_ocr import (
     VisionOcrError,
     VisionStatus,
     check_vision_status,
